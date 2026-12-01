@@ -12,10 +12,12 @@ import React, {
 import {
   BUG_STORAGE_KEY,
   DEFAULT_BUG_FLAGS,
+  evaluateInvariants,
   loadBugFlags,
   saveBugFlags,
   type BugFlags,
   type BugId,
+  type InvariantCheckResult,
 } from "@/lib/bug-lab";
 import {
   changeDealStage,
@@ -56,6 +58,9 @@ interface CRMContextValue {
   metrics: DashboardMetrics;
   bugFlags: BugFlags;
   activeBugCount: number;
+  invariants: InvariantCheckResult[];
+  violations: InvariantCheckResult[];
+  violationCount: number;
   lastSideEffectViolation: string | null;
   leakedListenerCount: number;
   recordLeakedListeners: (count: number) => void;
@@ -272,6 +277,24 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     [bugFlags]
   );
 
+  // Continuously evaluate every CRM invariant so violations can be surfaced
+  // anywhere in the app (not just the Bombadil Lab page).
+  const invariants = useMemo(
+    () =>
+      evaluateInvariants(state, metrics, {
+        sideEffectViolation: lastSideEffectViolation,
+        leakedListenerCount,
+      }),
+    [state, metrics, lastSideEffectViolation, leakedListenerCount]
+  );
+
+  const violations = useMemo(
+    () => invariants.filter((check) => !check.passed),
+    [invariants]
+  );
+
+  const violationCount = violations.length;
+
   const value = useMemo<CRMContextValue>(
     () => ({
       state,
@@ -279,6 +302,9 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       metrics,
       bugFlags,
       activeBugCount,
+      invariants,
+      violations,
+      violationCount,
       lastSideEffectViolation,
       leakedListenerCount,
       recordLeakedListeners,
@@ -306,6 +332,9 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       metrics,
       bugFlags,
       activeBugCount,
+      invariants,
+      violations,
+      violationCount,
       lastSideEffectViolation,
       leakedListenerCount,
       recordLeakedListeners,

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import {
   FlaskConical,
   ShieldCheck,
@@ -14,33 +14,21 @@ import {
 } from "lucide-react";
 import { useCRM } from "@/context/crm-context";
 import { useToast } from "@/context/toast-context";
-import { BUG_CATALOG, evaluateInvariants } from "@/lib/bug-lab";
+import { BUG_CATALOG } from "@/lib/bug-lab";
 import { LiveExplorer } from "@/components/bombadil/live-explorer";
 import { SpecViewer } from "@/components/bombadil/spec-viewer";
 import { PageLoadingSkeleton } from "@/components/ui/loading-skeleton";
 
 export default function BombadilLabPage() {
   const {
-    state,
     isHydrated,
-    metrics,
     bugFlags,
     activeBugCount,
-    lastSideEffectViolation,
-    leakedListenerCount,
+    invariants,
     toggleBug,
     clearAllBugs,
   } = useCRM();
   const { showToast } = useToast();
-
-  const invariants = useMemo(
-    () =>
-      evaluateInvariants(state, metrics, {
-        sideEffectViolation: lastSideEffectViolation,
-        leakedListenerCount,
-      }),
-    [state, metrics, lastSideEffectViolation, leakedListenerCount]
-  );
 
   if (!isHydrated) {
     return <PageLoadingSkeleton />;

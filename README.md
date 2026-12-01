@@ -44,6 +44,8 @@ Open **Bombadil Lab** in the sidebar (`http://localhost:3000/bombadil`) for a gu
 
 To restore the original seeded dataset at any time, click **Reset demo data** (`data-testid="reset-demo-data-button"`) in the sidebar.
 
+Whenever an invariant fails while you are browsing the CRM, the sidebar shows a live **Violations** panel (and a red badge on **Bombadil Lab**) naming each failing property. Click a violation to jump to the lab and inspect it.
+
 ---
 
 ## 2. Project Structure

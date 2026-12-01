@@ -675,6 +675,7 @@ const safeDefaultActions = defaultActions.filter((action) => {
     if (
       testId &&
       (testId.startsWith("bug-toggle-") ||
+        testId.startsWith("sidebar-violation") ||
         testId === "nav-bombadil" ||
         testId === "landing-open-lab" ||
         testId === "landing-github-link" ||

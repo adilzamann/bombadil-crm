@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   Layers,
+  AlertTriangle,
 } from "lucide-react";
 import { useCRM } from "@/context/crm-context";
 import { useToast } from "@/context/toast-context";
@@ -21,7 +22,8 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { state, isHydrated, activeBugCount, resetDemoData } = useCRM();
+  const { state, isHydrated, activeBugCount, violations, violationCount, resetDemoData } =
+    useCRM();
   const { showToast } = useToast();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
@@ -67,8 +69,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       label: "Bombadil Lab",
       testId: "nav-bombadil",
       icon: FlaskConical,
-      count: isHydrated && activeBugCount > 0 ? activeBugCount : null,
-      highlightBadge: isHydrated && activeBugCount > 0,
+      count:
+        isHydrated && violationCount > 0
+          ? violationCount
+          : isHydrated && activeBugCount > 0
+            ? activeBugCount
+            : null,
+      highlightViolation: isHydrated && violationCount > 0,
+      highlightBadge: isHydrated && activeBugCount > 0 && violationCount === 0,
     },
   ];
 
@@ -89,8 +97,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between">
-      <div>
+    <div className="flex h-full flex-col">
+      <div className="min-h-0 flex-1 overflow-y-auto">
         <Link
           href="/"
           data-testid="nav-home"
@@ -136,23 +144,76 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
                 {item.count !== null && (
                   <span
+                    data-testid={
+                      "highlightViolation" in item && item.highlightViolation
+                        ? "nav-violation-badge"
+                        : undefined
+                    }
                     className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums ${
-                      "highlightBadge" in item && item.highlightBadge
-                        ? "bg-amber-100 font-semibold text-amber-800"
-                        : active
-                          ? "bg-white/15 text-white"
-                          : "bg-zinc-100 text-zinc-600"
+                      "highlightViolation" in item && item.highlightViolation
+                        ? "bg-rose-100 font-semibold text-rose-700"
+                        : "highlightBadge" in item && item.highlightBadge
+                          ? "bg-amber-100 font-semibold text-amber-800"
+                          : active
+                            ? "bg-white/15 text-white"
+                            : "bg-zinc-100 text-zinc-600"
                     }`}
                   >
-                    {"highlightBadge" in item && item.highlightBadge
-                      ? `${item.count} bug`
-                      : item.count}
+                    {"highlightViolation" in item && item.highlightViolation
+                      ? `${item.count} ${item.count === 1 ? "violation" : "violations"}`
+                      : "highlightBadge" in item && item.highlightBadge
+                        ? `${item.count} bug`
+                        : item.count}
                   </span>
                 )}
               </Link>
             );
           })}
         </nav>
+
+        {isHydrated && violationCount > 0 && (
+          <div
+            data-testid="sidebar-violations"
+            aria-live="polite"
+            className="mx-3 mb-3 rounded-lg border border-rose-200 bg-rose-50 p-3"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-rose-800">
+                <AlertTriangle className="h-3.5 w-3.5" />
+                Violations
+              </span>
+              <span
+                data-testid="sidebar-violation-count"
+                className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white"
+              >
+                {violationCount}
+              </span>
+            </div>
+            <ul className="mt-2 space-y-1">
+              {violations.slice(0, 5).map((violation) => (
+                <li key={violation.id}>
+                  <Link
+                    href="/bombadil"
+                    data-testid={`sidebar-violation-${violation.id}`}
+                    title={`${violation.rule} ${violation.detail}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-start gap-1.5 text-[11px] leading-4 text-rose-900 hover:underline"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
+                    <span className="min-w-0 truncate font-mono">
+                      {violation.name}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {violationCount > 5 && (
+              <p className="mt-1 text-[11px] text-rose-700">
+                +{violationCount - 5} more in the lab
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="border-t border-zinc-200 p-3">
