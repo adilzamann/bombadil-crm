@@ -33,6 +33,23 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The landing
 - `npm run test:bombadil:inspect` — Open the Bombadil trace & screenshot inspector for `bombadil-out`
 - `npm run test:bombadil:reproduce` — Replay the last recorded Bombadil run
 
+### Docker
+
+The repo ships a multi-stage `Dockerfile` that builds a Next.js standalone server (Node 22 Alpine, runs as a non-root user, listens on port `3000`, includes a healthcheck).
+
+```bash
+docker build -t minicrm-bombadil .
+docker run --rm -p 3000:3000 minicrm-bombadil
+```
+
+To deploy on Coolify, create a new resource from this Git repository and set:
+
+- **Build Pack**: `Dockerfile`
+- **Ports Exposes**: `3000`
+- **Domain**: whatever you want to serve it on
+
+No environment variables or volumes are required: all data lives in the browser's `localStorage`. To point the Bombadil CLI at the deployed app, replace `http://localhost:3000` in the `test:bombadil*` scripts with your Coolify URL.
+
 ### Interactive In-App Bombadil Lab (`/bombadil`)
 
 Open **Bombadil Lab** in the sidebar (`http://localhost:3000/bombadil`) for a guided walkthrough:
