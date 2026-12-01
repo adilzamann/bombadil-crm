@@ -98,7 +98,7 @@ Every button click calls a method on `useCRM()` (like `addDeal`, `setDealStage`,
 | `src/lib/bug-lab.ts` | Optional controlled fault flags (all OFF by default), `?bug=...` URL param parser, and the live 11-property invariant evaluator used by `/bombadil`. |
 | `src/context/crm-context.tsx` | Connects `crm-logic.ts` + `storage.ts` to React. Uses a `stateRef` so rapid clicks never read stale state, and syncs across browser tabs. |
 | `src/context/toast-context.tsx` | Notification queue (capped at 4 toasts, auto-dismissing after 4.2s, each tagged with `data-toast-id`). |
-| `src/components/layout/app-shell.tsx` | Responsive sidebar navigation, live count badges, mobile drawer, and **Reset demo data** confirmation dialog. |
+| `src/components/layout/app-shell.tsx` | Responsive sidebar navigation, live count badges, mobile drawer, and **Reset demo data** confirmation dialog. The shell is skipped on `/`, which renders as a standalone landing page. |
 | `src/components/ui/*` | Reusable `Modal`, `ConfirmDialog`, `StageBadge`, `ActivityTypeBadge`, and `PageLoadingSkeleton`. |
 | `src/app/*/page.tsx` | The landing page (`/`), the 5 CRM sections (`/dashboard`, `/contacts`, `/companies`, `/deals`, `/activities`), and the interactive walkthrough (`/bombadil`). |
 | `bombadil/minicrm.spec.ts` | **The real Antithesis Bombadil specification** — extractors, 18 temporal properties, resource leak checks, viewport checks, and weighted action generators. |

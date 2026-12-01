@@ -51,7 +51,7 @@ To restore the original seeded dataset at any time, click **Reset demo data** (`
 ```text
 src/
 ├── app/
-│   ├── layout.tsx              # Providers + persistent sidebar shell
+│   ├── layout.tsx              # Providers + CRM shell (sidebar hidden on /)
 │   ├── page.tsx                # Landing page (overview + entry into the CRM)
 │   ├── dashboard/page.tsx      # Dashboard (live metrics + recent activity)
 │   ├── bombadil/page.tsx       # In-app Bombadil Lab walkthrough & live explorer

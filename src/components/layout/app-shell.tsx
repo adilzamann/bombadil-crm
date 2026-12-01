@@ -79,6 +79,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     showToast("Demo data restored to its initial state.", "info");
   };
 
+  // The landing page is a standalone overview: no CRM sidebar or chrome.
+  if (pathname === "/") {
+    return (
+      <div className="min-h-screen overflow-x-hidden bg-zinc-50 text-zinc-900">
+        {children}
+      </div>
+    );
+  }
+
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between">
       <div>
