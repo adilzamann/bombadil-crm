@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     {
-      href: "/",
+      href: "/dashboard",
       label: "Dashboard",
       testId: "nav-dashboard",
       icon: LayoutDashboard,
@@ -82,7 +82,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex h-14 items-center gap-2.5 border-b border-zinc-200 px-4">
+        <Link
+          href="/"
+          data-testid="nav-home"
+          aria-label="MiniCRM home"
+          onClick={() => setMobileMenuOpen(false)}
+          className="flex h-14 items-center gap-2.5 border-b border-zinc-200 px-4 transition hover:bg-zinc-50"
+        >
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-900 text-white">
             <Layers className="h-4 w-4" />
           </div>
@@ -94,15 +100,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Bombadil Testbed
             </span>
           </div>
-        </div>
+        </Link>
 
         <nav aria-label="Main navigation" className="space-y-1 p-3">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
 
             return (
               <Link
@@ -166,12 +170,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Header + Drawer */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-zinc-200 bg-white px-4 md:hidden">
-          <div className="flex items-center gap-2">
+          <Link
+            href="/"
+            data-testid="mobile-home-link"
+            aria-label="MiniCRM home"
+            className="flex items-center gap-2"
+          >
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-900 text-white">
               <Layers className="h-4 w-4" />
             </div>
             <span className="text-sm font-semibold text-zinc-900">MiniCRM</span>
-          </div>
+          </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}

@@ -1,320 +1,262 @@
-"use client";
-
-import React, { useMemo } from "react";
 import Link from "next/link";
 import {
-  Users,
-  Building2,
-  Briefcase,
-  PoundSterling,
-  Trophy,
-  XCircle,
-  CheckCircle2,
-  Circle,
   ArrowRight,
+  Briefcase,
+  Building2,
+  CheckSquare,
+  Database,
+  FlaskConical,
+  Gauge,
+  MousePointerClick,
+  ShieldCheck,
+  Sparkles,
+  Users,
 } from "lucide-react";
-import { useCRM } from "@/context/crm-context";
-import {
-  formatCurrency,
-  formatDate,
-  getContactFullName,
-} from "@/lib/crm-logic";
-import { DEAL_STAGES } from "@/types/crm";
-import { ActivityTypeBadge, StageBadge } from "@/components/ui/stage-badge";
-import { PageLoadingSkeleton } from "@/components/ui/loading-skeleton";
 
-export default function DashboardPage() {
-  const { state, isHydrated, metrics } = useCRM();
+const crmSections = [
+  {
+    href: "/dashboard",
+    label: "Dashboard",
+    description:
+      "Live pipeline value, win/loss totals, stage breakdowns, and recent activity — all derived from one state tree.",
+    icon: Gauge,
+    testId: "landing-section-dashboard",
+  },
+  {
+    href: "/contacts",
+    label: "Contacts",
+    description:
+      "People with unique emails, optional company links, search, filters, and a detail view.",
+    icon: Users,
+    testId: "landing-section-contacts",
+  },
+  {
+    href: "/companies",
+    label: "Companies",
+    description:
+      "Organisations with their associated contacts and deals, plus guarded deletion.",
+    icon: Building2,
+    testId: "landing-section-companies",
+  },
+  {
+    href: "/deals",
+    label: "Deals",
+    description:
+      "A five-stage pipeline with inline stage changes, value validation, and contact/company consistency.",
+    icon: Briefcase,
+    testId: "landing-section-deals",
+  },
+  {
+    href: "/activities",
+    label: "Activities",
+    description:
+      "Calls, emails, meetings, and notes you can complete, filter, and tie back to contacts and deals.",
+    icon: CheckSquare,
+    testId: "landing-section-activities",
+  },
+];
 
-  const contactsById = useMemo(
-    () => new Map(state.contacts.map((c) => [c.id, c])),
-    [state.contacts]
-  );
-  const dealsById = useMemo(
-    () => new Map(state.deals.map((d) => [d.id, d])),
-    [state.deals]
-  );
+const principles = [
+  {
+    title: "One source of truth",
+    description:
+      "Every button runs a pure function that validates the rules first. If something is invalid, nothing changes and you get a clear error toast.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Nothing to install",
+    description:
+      "There is no backend and no account. Your data lives in this browser's localStorage and can be reset to the demo seed at any time.",
+    icon: Database,
+  },
+  {
+    title: "Built to be broken",
+    description:
+      "The Bug Lab can inject realistic faults, so you can watch Antithesis Bombadil find them with property-based browser testing.",
+    icon: FlaskConical,
+  },
+];
 
-  if (!isHydrated) {
-    return <PageLoadingSkeleton />;
-  }
-
+export default function HomePage() {
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-zinc-900">
-            Dashboard
+    <div className="space-y-8">
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 sm:p-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-zinc-100 blur-3xl"
+        />
+        <div className="relative max-w-2xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-600">
+            <Sparkles className="h-3.5 w-3.5" />
+            Next.js · TypeScript · Tailwind · Bombadil
+          </span>
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
+            A tiny CRM you can click through — and try to break.
           </h1>
-          <p className="text-sm text-zinc-500">
-            Live overview of contacts, companies, pipeline value, and activity.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 pt-2 sm:pt-0">
-          <Link
-            href="/deals"
-            data-testid="dashboard-view-deals-link"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50"
-          >
-            Manage deals
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-      </div>
-
-      {/* KPI Cards */}
-      <section
-        aria-label="Key metrics"
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
-          <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-medium uppercase tracking-wider">
-              Total Contacts
+          <p className="mt-4 text-sm leading-6 text-zinc-600 sm:text-base">
+            MiniCRM is a beginner-friendly CRM demo for contacts, companies,
+            deals, and activities. It also doubles as a realistic target for{" "}
+            <span className="font-medium text-zinc-900">
+              Antithesis Bombadil
             </span>
-            <Users className="h-4 w-4 text-zinc-400" />
-          </div>
-          <p
-            data-testid="dashboard-total-contacts"
-            className="mt-3 text-2xl font-semibold tabular-nums text-zinc-900"
-          >
-            {metrics.totalContacts}
+            , a property-based browser tester that hammers the app with random
+            clicks, typing, resizes, reloads, and keyboard shortcuts while
+            checking the rules that must always hold.
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
-            People across all companies
-          </p>
-        </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
-          <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-medium uppercase tracking-wider">
-              Total Companies
-            </span>
-            <Building2 className="h-4 w-4 text-zinc-400" />
-          </div>
-          <p
-            data-testid="dashboard-total-companies"
-            className="mt-3 text-2xl font-semibold tabular-nums text-zinc-900"
-          >
-            {metrics.totalCompanies}
-          </p>
-          <p className="mt-1 text-xs text-zinc-500">Active organisations</p>
-        </div>
-
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
-          <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-medium uppercase tracking-wider">
-              Total Deals
-            </span>
-            <Briefcase className="h-4 w-4 text-zinc-400" />
-          </div>
-          <p
-            data-testid="dashboard-total-deals"
-            className="mt-3 text-2xl font-semibold tabular-nums text-zinc-900"
-          >
-            {metrics.totalDeals}
-          </p>
-          <p className="mt-1 text-xs text-zinc-500">All stages combined</p>
-        </div>
-
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
-          <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-medium uppercase tracking-wider">
-              Total Pipeline Value
-            </span>
-            <PoundSterling className="h-4 w-4 text-zinc-400" />
-          </div>
-          <p
-            data-testid="dashboard-pipeline-value"
-            className="mt-3 text-2xl font-semibold tabular-nums text-zinc-900"
-          >
-            {formatCurrency(metrics.totalPipelineValue)}
-          </p>
-          <p className="mt-1 text-xs text-zinc-500">
-            Open deals (Lead to Negotiation)
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
-          <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-medium uppercase tracking-wider">
-              Deals Won
-            </span>
-            <Trophy className="h-4 w-4 text-emerald-500" />
-          </div>
-          <div className="mt-3 flex items-baseline gap-2.5">
-            <p
-              data-testid="dashboard-deals-won"
-              className="text-2xl font-semibold tabular-nums text-emerald-700"
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+            <Link
+              href="/dashboard"
+              data-testid="landing-enter-crm"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700"
             >
-              {metrics.dealsWonCount}
-            </p>
-            <span
-              data-testid="dashboard-deals-won-value"
-              className="text-xs font-medium tabular-nums text-emerald-600"
+              Enter the CRM
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/bombadil"
+              data-testid="landing-open-lab"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50"
             >
-              {formatCurrency(metrics.dealsWonValue)}
-            </span>
+              <FlaskConical className="h-4 w-4" />
+              Explore the Bombadil Lab
+            </Link>
           </div>
-          <p className="mt-1 text-xs text-zinc-500">Closed-won deals</p>
-        </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
-          <div className="flex items-center justify-between text-zinc-500">
-            <span className="text-xs font-medium uppercase tracking-wider">
-              Deals Lost
-            </span>
-            <XCircle className="h-4 w-4 text-rose-500" />
-          </div>
-          <div className="mt-3 flex items-baseline gap-2.5">
-            <p
-              data-testid="dashboard-deals-lost"
-              className="text-2xl font-semibold tabular-nums text-rose-700"
-            >
-              {metrics.dealsLostCount}
-            </p>
-            <span
-              data-testid="dashboard-deals-lost-value"
-              className="text-xs font-medium tabular-nums text-rose-600"
-            >
-              {formatCurrency(metrics.dealsLostValue)}
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-zinc-500">Closed-lost deals</p>
+          <p className="mt-3 text-xs text-zinc-500">
+            No sign-up, no backend. Your data stays in this browser.
+          </p>
         </div>
       </section>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-        {/* Stage Breakdown */}
-        <section
-          aria-label="Pipeline by stage"
-          data-testid="dashboard-stage-breakdown"
-          className="rounded-xl border border-zinc-200 bg-white p-5 lg:col-span-2"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-zinc-900">
-              Deals by Stage
-            </h2>
-            <Link
-              href="/deals"
-              className="text-xs font-medium text-zinc-500 hover:text-zinc-900"
+      {/* Sections */}
+      <section aria-labelledby="inside-heading">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2
+              id="inside-heading"
+              className="text-lg font-semibold tracking-tight text-zinc-900"
             >
-              View all
-            </Link>
+              What&apos;s inside
+            </h2>
+            <p className="mt-1 text-sm text-zinc-500">
+              Five connected sections, seeded with realistic demo data.
+            </p>
           </div>
-          <div className="mt-4 divide-y divide-zinc-100">
-            {DEAL_STAGES.map((stage) => {
-              const bucket = metrics.stageBreakdown[stage];
-              return (
-                <div
-                  key={stage}
-                  data-testid={`dashboard-stage-${stage.toLowerCase()}`}
-                  className="flex items-center justify-between py-2.5 text-sm"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <StageBadge stage={stage} />
-                    <span className="text-xs text-zinc-500">
-                      {bucket.count} {bucket.count === 1 ? "deal" : "deals"}
-                    </span>
-                  </div>
-                  <span className="font-medium tabular-nums text-zinc-900">
-                    {formatCurrency(bucket.value)}
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {crmSections.map((section) => {
+            const Icon = section.icon;
+            return (
+              <Link
+                key={section.href}
+                href={section.href}
+                data-testid={section.testId}
+                className="group flex min-w-0 flex-col rounded-xl border border-zinc-200 bg-white p-5 transition hover:border-zinc-300 hover:shadow-sm"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700 transition group-hover:bg-zinc-900 group-hover:text-white">
+                    <Icon className="h-4 w-4" />
                   </span>
+                  <span className="text-sm font-semibold text-zinc-900">
+                    {section.label}
+                  </span>
+                  <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-zinc-300 transition group-hover:translate-x-0.5 group-hover:text-zinc-600" />
                 </div>
-              );
-            })}
-          </div>
-        </section>
+                <p className="mt-3 text-xs leading-5 text-zinc-600">
+                  {section.description}
+                </p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
-        {/* Recent Activity */}
-        <section
-          aria-label="Recent activity"
-          data-testid="dashboard-recent-activity"
-          className="rounded-xl border border-zinc-200 bg-white p-5 lg:col-span-3"
+      {/* Principles */}
+      <section aria-labelledby="how-heading">
+        <h2
+          id="how-heading"
+          className="text-lg font-semibold tracking-tight text-zinc-900"
         >
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-zinc-900">
-              Recent Activity
-            </h2>
-            <Link
-              href="/activities"
-              className="text-xs font-medium text-zinc-500 hover:text-zinc-900"
-            >
-              View all
-            </Link>
-          </div>
+          How it works
+        </h2>
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+          {principles.map((principle) => {
+            const Icon = principle.icon;
+            return (
+              <div
+                key={principle.title}
+                className="rounded-xl border border-zinc-200 bg-white p-5"
+              >
+                <Icon className="h-5 w-5 text-zinc-500" />
+                <h3 className="mt-3 text-sm font-semibold text-zinc-900">
+                  {principle.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-5 text-zinc-600">
+                  {principle.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-          {metrics.recentActivities.length === 0 ? (
-            <div className="mt-6 rounded-lg border border-dashed border-zinc-200 py-10 text-center">
-              <p className="text-sm font-medium text-zinc-700">
-                No recent activity yet
-              </p>
-              <p className="mt-1 text-xs text-zinc-500">
-                Log calls, emails, meetings, or notes from the Activities page.
-              </p>
+      {/* Bombadil callout */}
+      <section
+        aria-labelledby="break-heading"
+        className="rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8"
+      >
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 max-w-xl">
+            <div className="flex items-center gap-2 text-amber-900">
+              <MousePointerClick className="h-4 w-4" />
+              <h2
+                id="break-heading"
+                className="text-sm font-semibold tracking-tight"
+              >
+                Want to see testing that finds real bugs?
+              </h2>
             </div>
-          ) : (
-            <ul className="mt-4 divide-y divide-zinc-100">
-              {metrics.recentActivities.map((activity) => {
-                const contact = activity.contactId
-                  ? contactsById.get(activity.contactId)
-                  : undefined;
-                const deal = activity.dealId
-                  ? dealsById.get(activity.dealId)
-                  : undefined;
+            <p className="mt-2 text-xs leading-5 text-amber-900/80">
+              Flip a Bug Lab switch, or append{" "}
+              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px] text-amber-900">
+                ?bug=allowNegativeDealValue
+              </code>{" "}
+              to a URL, then run Bombadil. It explores the app on its own and
+              stops the moment a business rule breaks.
+            </p>
+          </div>
+          <Link
+            href="/bombadil"
+            data-testid="landing-break-it"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-900 px-4 py-2.5 text-sm font-medium text-amber-50 transition hover:bg-amber-800"
+          >
+            Open the Bug Lab
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
 
-                return (
-                  <li
-                    key={activity.id}
-                    data-testid={`dashboard-activity-item-${activity.id}`}
-                    className="flex items-start gap-3 py-3"
-                  >
-                    <div className="mt-0.5 shrink-0">
-                      {activity.completed ? (
-                        <CheckCircle2
-                          className="h-4 w-4 text-emerald-600"
-                          aria-label="Completed"
-                        />
-                      ) : (
-                        <Circle
-                          className="h-4 w-4 text-zinc-300"
-                          aria-label="Open"
-                        />
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`text-sm font-medium ${
-                            activity.completed
-                              ? "text-zinc-400 line-through"
-                              : "text-zinc-900"
-                          }`}
-                        >
-                          {activity.title}
-                        </span>
-                        <ActivityTypeBadge type={activity.type} />
-                      </div>
-                      {activity.description && (
-                        <p className="mt-0.5 line-clamp-1 text-xs text-zinc-500">
-                          {activity.description}
-                        </p>
-                      )}
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-500">
-                        {contact && (
-                          <span>Contact: {getContactFullName(contact)}</span>
-                        )}
-                        {deal && <span>Deal: {deal.name}</span>}
-                        <span>{formatDate(activity.createdAt)}</span>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      </div>
+      <footer className="border-t border-zinc-200 pt-5 text-xs text-zinc-500">
+        Built with the Next.js App Router, TypeScript, and Tailwind CSS. Start
+        with the{" "}
+        <Link
+          href="/dashboard"
+          className="font-medium text-zinc-700 underline-offset-2 hover:underline"
+        >
+          Dashboard
+        </Link>{" "}
+        or read the walkthrough in the{" "}
+        <Link
+          href="/bombadil"
+          className="font-medium text-zinc-700 underline-offset-2 hover:underline"
+        >
+          Bombadil Lab
+        </Link>
+        .
+      </footer>
     </div>
   );
 }
