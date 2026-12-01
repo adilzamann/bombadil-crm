@@ -1,0 +1,34 @@
+{
+  "name": "minicrm-bombadil",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:bombadil": "bombadil browser test --headless --time-limit=25s --exit-on-violation --output-path bombadil-out --output-path-overwrite http://localhost:3000 bombadil/minicrm.spec.ts",
+    "test:bombadil:headed": "bombadil browser test --time-limit=30s --exit-on-violation --output-path bombadil-out --output-path-overwrite http://localhost:3000 bombadil/minicrm.spec.ts",
+    "test:bombadil:virtual-time": "bombadil browser test --headless --chrome-virtual-time-policy Advance --time-limit=25s --exit-on-violation --output-path bombadil-out --output-path-overwrite http://localhost:3000 bombadil/minicrm.spec.ts",
+    "test:bombadil:fuzz": "bombadil browser fuzz --headless --swarm --parallelism=2 --time-limit-fuzz=1m --time-limit-run=20s --exit-on-violation --output-path bombadil-fuzz.bin --output-path-overwrite http://localhost:3000 bombadil/minicrm.spec.ts",
+    "test:bombadil:shrink": "bombadil browser shrink --headless --trace bombadil-out --output-path bombadil-shrunk --output-path-overwrite http://localhost:3000 bombadil/minicrm.spec.ts",
+    "test:bombadil:inspect": "bombadil browser inspect bombadil-out",
+    "test:bombadil:reproduce": "bombadil browser test --reproduce bombadil-out http://localhost:3000 bombadil/minicrm.spec.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@antithesishq/bombadil": "^0.8.0",
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3"
+  }
+}
