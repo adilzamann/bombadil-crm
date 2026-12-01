@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The landing page explains what the app does and links into the CRM; the dashboard lives at [http://localhost:3000/dashboard](http://localhost:3000/dashboard).
 
 ### Useful Scripts
 
@@ -38,8 +38,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 Open **Bombadil Lab** in the sidebar (`http://localhost:3000/bombadil`) for a guided walkthrough:
 
 1. Learn how Bombadil's `extract`, `always`, `eventually`, and autonomous action generators work.
-2. Toggle any of 6 deliberate bugs ON/OFF in the **Controlled Bug Lab** (all start OFF by default).
-3. Run the **Live Autonomous Explorer** directly in the browser to watch randomized actions + real-time evaluation of all 10 invariants.
+2. Toggle any of 9 deliberate bugs ON/OFF in the **Controlled Bug Lab** (all start OFF by default).
+3. Run the **Live Autonomous Explorer** directly in the browser to watch randomized actions + real-time evaluation of all 11 invariants.
 4. Copy and run the real Bombadil CLI commands against `bombadil/minicrm.spec.ts` — including passing `?bug=<bugId>` (for example, `http://localhost:3000/deals?bug=allowNegativeDealValue`) to watch real Bombadil catch an injected bug in seconds!
 
 To restore the original seeded dataset at any time, click **Reset demo data** (`data-testid="reset-demo-data-button"`) in the sidebar.
@@ -52,7 +52,9 @@ To restore the original seeded dataset at any time, click **Reset demo data** (`
 src/
 ├── app/
 │   ├── layout.tsx              # Providers + persistent sidebar shell
-│   ├── page.tsx                # Dashboard (live metrics + recent activity)
+│   ├── page.tsx                # Landing page (overview + entry into the CRM)
+│   ├── dashboard/page.tsx      # Dashboard (live metrics + recent activity)
+│   ├── bombadil/page.tsx       # In-app Bombadil Lab walkthrough & live explorer
 │   ├── contacts/page.tsx       # Contacts CRUD, search, company filter, detail view
 │   ├── companies/page.tsx      # Companies CRUD, associated contacts & deals
 │   ├── deals/page.tsx          # Deals CRUD, inline stage changes, stage filter

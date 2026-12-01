@@ -50,7 +50,8 @@ MiniCRM has **no backend server and no database**. Everything lives in your brow
 │                             Browser (Next.js)                           │
 │                                                                         │
 │  Pages (UI)                                                             │
-│  ├── /            Dashboard      (reads derived metrics only)           │
+│  ├── /            Landing        (explains the app, links into the CRM) │
+│  ├── /dashboard   Dashboard      (reads derived metrics only)           │
 │  ├── /contacts    Contacts       (CRUD, search, filter, detail modal)   │
 │  ├── /companies   Companies      (CRUD, associated contacts & deals)    │
 │  ├── /deals       Deals          (CRUD, inline stage changes, filters)  │
@@ -99,7 +100,7 @@ Every button click calls a method on `useCRM()` (like `addDeal`, `setDealStage`,
 | `src/context/toast-context.tsx` | Notification queue (capped at 4 toasts, auto-dismissing after 4.2s, each tagged with `data-toast-id`). |
 | `src/components/layout/app-shell.tsx` | Responsive sidebar navigation, live count badges, mobile drawer, and **Reset demo data** confirmation dialog. |
 | `src/components/ui/*` | Reusable `Modal`, `ConfirmDialog`, `StageBadge`, `ActivityTypeBadge`, and `PageLoadingSkeleton`. |
-| `src/app/*/page.tsx` | The 5 CRM sections (`/`, `/contacts`, `/companies`, `/deals`, `/activities`) + the interactive walkthrough (`/bombadil`). |
+| `src/app/*/page.tsx` | The landing page (`/`), the 5 CRM sections (`/dashboard`, `/contacts`, `/companies`, `/deals`, `/activities`), and the interactive walkthrough (`/bombadil`). |
 | `bombadil/minicrm.spec.ts` | **The real Antithesis Bombadil specification** — extractors, 18 temporal properties, resource leak checks, viewport checks, and weighted action generators. |
 | `bombadil/bombadil-extras.d.ts` | TypeScript ambient declarations for `@antithesishq/bombadil/browser/extras/resources`. |
 
