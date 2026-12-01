@@ -103,10 +103,6 @@ export default function HomePage() {
                   Explore the Bombadil Lab
                 </Link>
               </div>
-
-              <p className="mt-3 text-xs text-zinc-500">
-                No sign-up, no backend. Your data stays in this browser.
-              </p>
             </div>
           </section>
 
@@ -126,7 +122,7 @@ export default function HomePage() {
                     key={principle.title}
                     className="rounded-xl border border-zinc-200 bg-white p-5"
                   >
-                    <Icon className="h-5 w-5 text-zinc-500" />
+                    <Icon className="mx-auto block h-7 w-7 text-zinc-500" />
                     <h3 className="mt-3 text-sm font-semibold text-zinc-900">
                       {principle.title}
                     </h3>
