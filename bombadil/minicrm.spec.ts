@@ -677,7 +677,7 @@ const safeDefaultActions = defaultActions.filter((action) => {
       (testId.startsWith("bug-toggle-") ||
         testId === "nav-bombadil" ||
         testId === "landing-open-lab" ||
-        testId === "landing-break-it" ||
+        testId === "landing-github-link" ||
         testId === "bombadil-run-explorer")
     ) {
       return false;
