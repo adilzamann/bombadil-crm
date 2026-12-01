@@ -448,6 +448,18 @@ const navigateToNav = registerCustomAction(
   }
 );
 
+/** Landing page → CRM hand-off: the primary call to action must work. */
+const enterCrmFromLanding = registerCustomAction(
+  "enterCrmFromLanding",
+  async (document, window) => {
+    if (window.location.pathname !== "/") return;
+    const link = document.querySelector(
+      '[data-testid="landing-enter-crm"]'
+    ) as HTMLElement | null;
+    link?.click();
+  }
+);
+
 const submitContactScenario = registerCustomAction(
   "submitContactScenario",
   async (document, window, mode: string) => {
@@ -664,6 +676,8 @@ const safeDefaultActions = defaultActions.filter((action) => {
       testId &&
       (testId.startsWith("bug-toggle-") ||
         testId === "nav-bombadil" ||
+        testId === "landing-open-lab" ||
+        testId === "landing-break-it" ||
         testId === "bombadil-run-explorer")
     ) {
       return false;
@@ -673,6 +687,7 @@ const safeDefaultActions = defaultActions.filter((action) => {
 });
 
 const crmNavigationActions = actions(() => [
+  enterCrmFromLanding(),
   navigateToNav("nav-dashboard"),
   navigateToNav("nav-contacts"),
   navigateToNav("nav-companies"),
