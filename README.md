@@ -2,6 +2,8 @@
 
 A small, beginner-friendly CRM built with **Next.js (App Router), TypeScript, Tailwind CSS, and Lucide icons**, designed as a clean browser-based target for exploring **Antithesis Bombadil** property-based testing.
 
+**Live demo:** [https://bomb.adil.gg/](https://bomb.adil.gg/)
+
 All data is stored in `localStorage` under `minicrm_state_v1` with realistic seeded UK B2B demo data so you can explore state transitions immediately without setting up a backend or authentication.
 
 ---
@@ -46,9 +48,11 @@ To deploy on Coolify, create a new resource from this Git repository and set:
 
 - **Build Pack**: `Dockerfile`
 - **Ports Exposes**: `3000`
-- **Domain**: whatever you want to serve it on
+- **Domain**: `https://bomb.adil.gg`
 
-No environment variables or volumes are required: all data lives in the browser's `localStorage`. To point the Bombadil CLI at the deployed app, replace `http://localhost:3000` in the `test:bombadil*` scripts with your Coolify URL.
+The current deployment is live at [https://bomb.adil.gg/](https://bomb.adil.gg/).
+
+No environment variables or volumes are required: all data lives in the browser's `localStorage`. To point the Bombadil CLI at the deployed app, replace `http://localhost:3000` in the `test:bombadil*` scripts with `https://bomb.adil.gg`.
 
 ### Interactive In-App Bombadil Lab (`/bombadil`)
 
